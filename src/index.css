@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #161b26;
+  }
+
+  canvas {
+    display: block;
+    touch-action: none;
+  }
+}
+
+.font-display {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.hud-num {
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke fill;
+}
+
+@keyframes floatDamage {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.72);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -52px) scale(0.92);
+  }
+}
+
+.animate-float-damage {
+  animation: floatDamage 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes reactionPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.75);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -6px) scale(1.06);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -12px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -22px) scale(0.96);
+  }
+}
+
+.animate-reaction-pop {
+  animation: reactionPop 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-damage,
+  .animate-reaction-pop {
+    animation-duration: 0.2s;
+  }
+}

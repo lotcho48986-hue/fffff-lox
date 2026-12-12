@@ -1,0 +1,6 @@
+{
+  "name": "PRIMORDIAL",
+  "description": "An animation-focused 3D elemental combat proving ground featuring Fire, Air, Stone, and Water powers, reactive training bots, and instant switching between Stylized Cel and Realistic PBR visual looks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
